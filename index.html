@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Auto | Vente de Véhicules de Prestige</title>
+    <meta name="description" content="Prenez rendez-vous pour acquérir le véhicule de luxe de vos rêves : Lexus, Nissan, Toyota, Honda.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color: #050505;
+            --text-main: #f5f5f5;
+            --text-muted: #a3a3a3;
+            --accent: #ffffff; /* White */
+            --accent-hover: #cccccc;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Typography */
+        .title-lg {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-md {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .text-accent {
+            color: var(--accent);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: rgba(5, 5, 5, 0.85);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-solid {
+            background: var(--accent);
+            color: var(--bg-color);
+        }
+
+        .btn-solid:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.4) 50%, rgba(5,5,5,0.1) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeUp 1.2s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Collection Section */
+        .collection {
+            padding: 8rem 5%;
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-specs {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .card-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 8rem 5%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .booking-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -2;
+        }
+
+        .booking-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5,5,5,0.7);
+            backdrop-filter: blur(5px);
+            z-index: -1;
+        }
+
+        .booking-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 4rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .booking-info h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .contact-details i {
+            color: var(--accent);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        select.form-control {
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        select.form-control option {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        textarea.form-control {
+            resize: none;
+            height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #020202;
+            padding: 4rem 5% 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 3rem;
+            }
+            .title-lg {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-actions {
+                flex-direction: column;
+            }
+            .btn {
+                text-align: center;
+            }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            /* Ensemble mosaïque africain et européen */
+            background-image: url("https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=2000&auto=format&fit=crop");
+            background-size: 300px;
+            background-repeat: repeat;
+            opacity: 0.15;
+            filter: grayscale(100%) contrast(150%);
+            z-index: -3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">Luxe<span class="text-accent">Auto</span></a>
+        <nav class="nav-links">
+            <a href="#hero">Accueil</a>
+            <a href="#collection">Collection</a>
+            <a href="#booking">Rendez-vous</a>
+        </nav>
+        <a href="#booking" class="btn">Réserver</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">L'Excellence Automobile</span>
+            <h1 class="title-lg">L'Art de <br>la <span class="text-accent">Performance</span></h1>
+            <p class="hero-desc">Découvrez une sélection exclusive des véhicules japonais les plus prestigieux au monde. Lexus, Nissan, Toyota, Honda. L'ultime expression de la technologie et de la performance.</p>
+            <div class="hero-actions">
+                <a href="#collection" class="btn btn-solid">Voir la Collection</a>
+                <a href="#booking" class="btn">Prendre Rendez-vous</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection" id="collection">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Notre Inventaire</span>
+            <h2 class="title-md">Véhicules de <span class="text-accent">Prestige</span></h2>
+        </div>
+
+        <div class="grid">
+            <!-- Lexus -->
+            <div class="card reveal">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1629897048514-3dd7414fe72a?q=80&w=2000&auto=format&fit=crop" alt="Lexus LFA" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Lexus LFA</h3>
+                    <div class="card-specs">
+                        <span>560 CH</span>
+                        <span>V10 4.8L</span>
+                        <span>0-100 km/h: 3.7s</span>
+                    </div>
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">Location / Jour</span>
+                        <div style="text-align: right;">
+                            <span style="font-size: 1.2rem; font-weight: 700; color: var(--accent);">330 000 FCFA</span><br>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Inclus: 100 km</span>
+                        </div>
+                    </div>
+                    <a href="#booking" class="btn card-btn" onclick="selectCar('Lexus')">Louer ce véhicule</a>
+                </div>
+            </div>
+
+            <!-- Nissan -->
+            <div class="card reveal">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=2000&auto=format&fit=crop" alt="Nissan GT-R Nismo" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Nissan GT-R Nismo</h3>
+                    <div class="card-specs">
+                        <span>600 CH</span>
+                        <span>V6 Biturbo</span>
+                        <span>0-100 km/h: 2.8s</span>
+                    </div>
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">Location / Jour</span>
+                        <div style="text-align: right;">
+                            <span style="font-size: 1.2rem; font-weight: 700; color: var(--accent);">230 000 FCFA</span><br>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Inclus: 150 km</span>
+                        </div>
+                    </div>
+                    <a href="#booking" class="btn card-btn" onclick="selectCar('Nissan')">Louer ce véhicule</a>
+                </div>
+            </div>
+
+            <!-- Toyota -->
+            <div class="card reveal">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1604164448130-d1df213c64eb?q=80&w=2000&auto=format&fit=crop" alt="Toyota Supra GR" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Toyota Supra GR</h3>
+                    <div class="card-specs">
+                        <span>340 CH</span>
+                        <span>6-cyl 3.0L</span>
+                        <span>0-100 km/h: 4.3s</span>
+                    </div>
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">Location / Jour</span>
+                        <div style="text-align: right;">
+                            <span style="font-size: 1.2rem; font-weight: 700; color: var(--accent);">100 000 FCFA</span><br>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Inclus: 200 km</span>
+                        </div>
+                    </div>
+                    <a href="#booking" class="btn card-btn" onclick="selectCar('Toyota')">Louer ce véhicule</a>
+                </div>
+            </div>
+
+            <!-- Honda -->
+            <div class="card reveal">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=2000&auto=format&fit=crop" alt="Honda NSX" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Honda NSX</h3>
+                    <div class="card-specs">
+                        <span>581 CH</span>
+                        <span>V6 Hybride</span>
+                        <span>0-100 km/h: 2.9s</span>
+                    </div>
+                    <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">Location / Jour</span>
+                        <div style="text-align: right;">
+                            <span style="font-size: 1.2rem; font-weight: 700; color: var(--accent);">260 000 FCFA</span><br>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Inclus: 100 km</span>
+                        </div>
+                    </div>
+                    <a href="#booking" class="btn card-btn" onclick="selectCar('Honda')">Louer ce véhicule</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <div class="booking-bg"></div>
+        <div class="booking-overlay"></div>
+        
+        <div class="booking-container reveal">
+            <div class="booking-info">
+                <span class="section-subtitle">Consultation Privée</span>
+                <h2 class="title-md">Réservez votre <br><span class="text-accent">Expérience</span></h2>
+                <p>Nos conseillers spécialisés sont à votre disposition pour vous accompagner dans l'acquisition de votre véhicule d'exception. Veuillez remplir le formulaire pour convenir d'un rendez-vous privé en showroom.</p>
+                
+                <ul class="contact-details">
+                    <li><i>✦</i> 237 682261092</li>
+                    <li><i>✦</i> nul310880@gmail.com</li>
+                </ul>
+            </div>
+
+            <div class="booking-form-wrapper">
+                <form id="appointmentForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Nom Complet" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Adresse Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-control" placeholder="Numéro de Téléphone" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-control" id="brandSelect" required>
+                            <option value="" disabled selected>Marque Souhaitée</option>
+                            <option value="Lexus">Lexus</option>
+                            <option value="Nissan">Nissan</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Autre">Autre (préciser en message)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Message ou demande spécifique..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-solid submit-btn">Confirmer la Demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Luxe<span class="text-accent">Auto</span></div>
+        <div class="footer-links">
+            <a href="#">Mentions Légales</a>
+            <a href="#">Confidentialité</a>
+            <a href="#">Conditions de Vente</a>
+        </div>
+        <div class="social-icons" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1.5rem;">
+            <a href="#" style="color: var(--text-muted); transition: var(--transition);" onmouseover="this.style.color='var(--text-main)'" onmouseout="this.style.color='var(--text-muted)'" title="Facebook">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" style="color: var(--text-muted); transition: var(--transition);" onmouseover="this.style.color='var(--text-main)'" onmouseout="this.style.color='var(--text-muted)'" title="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Luxe Auto. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal Animations on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Pre-select brand in form
+        function selectCar(brand) {
+            const select = document.getElementById('brandSelect');
+            select.value = brand;
+        }
+
+        // Form Submit Simulation
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.submit-btn');
+            const originalText = btn.innerText;
+            btn.innerText = 'Envoi en cours...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                btn.innerText = 'Demande Envoyée !';
+                btn.style.background = '#27ae60';
+                btn.style.borderColor = '#27ae60';
+                btn.style.color = '#fff';
+                btn.style.opacity = '1';
+                
+                document.getElementById('appointmentForm').reset();
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = 'var(--accent)';
+                    btn.style.borderColor = 'var(--accent)';
+                    btn.style.color = 'var(--bg-color)';
+                }, 3000);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
